@@ -1,0 +1,1 @@
+- Skipped 6 Schneider dup rows on lowvolt p3 (pids 2949676053..58, names 'Resi9 3, NN' conflict with 32A label)

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<title>Каталог — ELAV</title>
+<meta name="description" content="Каталог ELAV: кабель і провід, автоматика, освітлення, інвертори та акумулятори. Фільтри за перерізом, кількістю жил, номіналом і брендом.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A1428">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Навігація"><a href="index.html">Головна</a> / <span id="crumb">Каталог</span></nav>
+  <div class="cat-layout">
+    <aside class="filters" id="filters" aria-label="Фільтри"></aside>
+    <section>
+      <div class="toolbar">
+        <div><h1 id="title">Каталог</h1><span class="cnt" id="cnt"></span></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn btn-ghost ffab" id="ffab">Фільтри</button>
+          <label class="sr" for="sort">Сортування</label>
+          <select id="sort"><option value="">Спочатку в наявності</option><option value="pa">Дешевші спочатку</option><option value="pd">Дорожчі спочатку</option><option value="n">За назвою</option></select>
+        </div>
+      </div>
+      <div class="active-f" id="active"></div>
+      <div class="grid-p" id="grid"></div>
+      <div class="more"><button class="btn btn-ghost" id="more" hidden>Показати ще</button></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=5"></script>
+<script src="data/products.js"></script>
+<script src="assets/js/icons.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
+<script src="assets/js/catalog.js?v=5"></script>
+</body>
+</html>

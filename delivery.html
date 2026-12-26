@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<title>Доставка і оплата — ELAV</title>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A1428">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Навігація"><a href="index.html">Головна</a> / <span>Доставка, оплата й повернення</span></nav>
+  <h1 style="font-size:clamp(26px,3vw,38px);margin:6px 0 20px">Доставка, оплата й повернення</h1>
+  <div class="info-grid">
+    <section class="info-card"><h2>Доставка</h2>
+      <p><b>Нова Пошта.</b> Відправляємо протягом 1–2 днів за передоплатою; доставку оплачує покупець. Якщо потрібен накладений платіж, береться передоплата за доставку в обидва боки, а комісію Нової Пошти за переказ коштів оплачує покупець.</p>
+      <p><b>Самовивіз</b> зі складу: <span data-c="addr"></span>, <span data-c="hours"></span>.</p>
+      <p><b>Доставка по місту</b> — за домовленістю з менеджером.</p>
+      <p class="muted">Посилка зберігається у відділенні 5 днів, потім автоматично повертається.</p></section>
+    <section class="info-card"><h2>Оплата</h2>
+      <p><b>Карткою онлайн</b> (Visa, Mastercard) — на сайті після оформлення.</p>
+      <p><b>Накладений платіж</b> у відділенні Нової Пошти.</p>
+      <p><b>Безготівковий рахунок</b> для компаній — менеджер виставить рахунок.</p>
+      <p><b>При отриманні</b> — під час самовивозу зі складу.</p></section>
+    <section class="info-card"><h2>Обмін і повернення</h2>
+      <p>Обмін протягом 14 днів, не рахуючи дня покупки, згідно із Законом «Про захист прав споживачів». Обміну чи поверненню підлягає новий товар без слідів використання, зі збереженим товарним виглядом, пломбами й ярликами.</p>
+      <p>Перевіряйте цілісність і комплектацію посилки під час отримання. Якщо є пошкодження, попросіть працівника служби доставки скласти акт і повідомте нам.</p>
+      <p>Гроші повертаємо протягом 3 робочих днів.</p></section>
+  </div>
+  <div style="height:56px"></div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/config.js?v=5"></script>
+<script src="data/products.js"></script>
+<script src="assets/js/icons.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
+<script>ELAV.layout("");document.querySelector('[data-c="addr"]').textContent=ELAV.C.city+", "+ELAV.C.address;document.querySelector('[data-c="hours"]').textContent=ELAV.C.hours;</script>
+</body>
+</html>

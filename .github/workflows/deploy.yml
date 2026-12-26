@@ -25,6 +25,12 @@ jobs:
             --exclude 'tools' --exclude 'README.md' --exclude 'SETUP.md' \
             --exclude 'data/raw.tsv' --exclude 'data/images.tsv' --exclude 'data/skipped.txt' \
             --exclude '.gitignore'
+          # фото, загруженные в img/p в корне репо, переносим туда, где их ищет сайт
+          if [ -d img/p ]; then
+            mkdir -p dist/assets/img/p
+            cp -a img/p/. dist/assets/img/p/
+            rm -rf dist/img
+          fi
 
       - name: Деплой
         uses: cloudflare/wrangler-action@v3

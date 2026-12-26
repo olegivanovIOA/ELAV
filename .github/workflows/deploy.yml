@@ -1,0 +1,34 @@
+# Автодеплой сайта ELAV в Cloudflare Pages (проект elav) при каждом push в main.
+# Нужны два секрета в GitHub: Settings → Secrets and variables → Actions
+#   CLOUDFLARE_API_TOKEN  — токен Cloudflare с правом «Cloudflare Pages: Edit»
+#   CLOUDFLARE_ACCOUNT_ID — ID аккаунта Cloudflare (видно в адресе дашборда)
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать папку сайта без служебных файлов
+        run: |
+          mkdir dist
+          rsync -a ./ dist/ \
+            --exclude '.git' --exclude '.github' --exclude 'dist' \
+            --exclude 'tools' --exclude 'README.md' --exclude 'SETUP.md' \
+            --exclude 'data/raw.tsv' --exclude 'data/images.tsv' --exclude 'data/skipped.txt' \
+            --exclude '.gitignore'
+
+      - name: Деплой
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name elav --branch main

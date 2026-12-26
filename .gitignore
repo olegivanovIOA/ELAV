@@ -1,0 +1,7 @@
+dist/
+*.zip
+__pycache__/
+.wrangler/
+.dev.vars
+.env
+node_modules/
